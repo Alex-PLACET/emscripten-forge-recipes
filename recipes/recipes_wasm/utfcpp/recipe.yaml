@@ -11,6 +11,7 @@ source:
 
 build:
   number: 0
+  noarch: generic
   script:
   - cmake ${CMAKE_ARGS} -S . -B build -GNinja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PREFIX -DUTF8_TESTS=OFF -DUTF8_SAMPLES=OFF -DUTF8_INSTALL=ON
   - ninja -C build install
@@ -27,6 +28,22 @@ tests:
     - include/utf8cpp/utf8.h
     - include/utf8cpp/utf8/checked.h
     - share/utf8cpp/cmake/utf8cppConfig.cmake
+- script: target_platform=${{ host_platform }} generic-testing
+  requirements:
+    build:
+    - generic-testing
+- script:
+  - bash build_tests.sh
+  requirements:
+    build:
+    - ${{ compiler('cxx') }}
+    - cmake
+    - ninja
+    - nodejs
+  files:
+    recipe:
+    - build_tests.sh
+    - tests/
 
 about:
   homepage: https://github.com/nemtrif/utfcpp
